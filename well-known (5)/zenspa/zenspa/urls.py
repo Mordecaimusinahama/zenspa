@@ -10,7 +10,7 @@ urlpatterns = [
     path('about/', about, name='about'),
     path('contact/', contact, name='contact'),
     path('services/', include('services.urls', namespace='services')),
-    path('booking/', include('booking.urls', namespace='booking')),
+    path('blog/', include('blog.urls', namespace='blog')),
     path('', include('core.urls', namespace='core')),
 ]
 
