@@ -7,9 +7,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-13fm-%!!v7e0j)&(+8#fp9@y5zrf4kxnc*!l^yjbx0+x8g7@7%')
 
-DEBUG = config('DEBUG', default=False, cast=bool)
+DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = ['zenspa.co.zw', 'www.zenspa.co.zw']
+ALLOWED_HOSTS = ['zenspa.co.zw', 'www.zenspa.co.zw', '127.0.0.1']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -20,7 +20,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'core',
     'services',
-    'booking',
+    'blog',
 ]
 
 MIDDLEWARE = [
@@ -98,14 +98,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Email settings (to be configured in production)
 # Email Configuration for cPanel
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'mail.zenspa.co.zw'  # or your cPanel server hostname
-EMAIL_PORT = 465  # or 587
-EMAIL_USE_TLS = True  # Use True for port 587, False for port 465
-EMAIL_USE_SSL = False  # Use True for port 465, False for port 587
-EMAIL_HOST_USER = 'info@zenspa.co.zw'  # Your cPanel email address
-EMAIL_HOST_PASSWORD = '^D=%KJ(QoP$Udw1D'  # Password for info@zenspa.co.zw
-DEFAULT_FROM_EMAIL = 'info@zenspa.co.zw'
-CONTACT_EMAIL = 'info@zenspa.co.zw'  # Where contact form messages should go
+EMAIL_HOST = config('EMAIL_HOST', default='mail.zenspa.co.zw')
+EMAIL_PORT = config('EMAIL_PORT', default=465, cast=int)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_USE_SSL = config('EMAIL_USE_SSL', default=False, cast=bool)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='info@zenspa.co.zw')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='info@zenspa.co.zw')
+CONTACT_EMAIL = config('CONTACT_EMAIL', default='info@zenspa.co.zw')
 
 # Security settings for production
 if not DEBUG:
@@ -113,17 +113,17 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_SSL_REDIRECT = True
-    
+
     # HSTS settings
     SECURE_HSTS_SECONDS = 31536000  # 1 year
     SECURE_HSTS_PRELOAD = True
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    
+
     # More security settings
     SECURE_BROWSER_XSS_FILTER = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = 'DENY'
-    
+
     # Static files settings for production
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
