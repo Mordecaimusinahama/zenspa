@@ -1,0 +1,4 @@
+[2025-11-10 14:18:15 +0000] [9795] [INFO] Starting gunicorn 23.0.0
+[2025-11-10 14:18:15 +0000] [9795] [INFO] Listening at: http://127.0.0.1:8000 (9795)
+[2025-11-10 14:18:15 +0000] [9795] [INFO] Using worker: sync
+[2025-11-10 14:18:15 +0000] [9926] [INFO] Booting worker with pid: 9926
