@@ -1,74 +1,63 @@
-<footer class="bg-black text-white pt-24 pb-12 border-t border-white/5">
-    <div class="container mx-auto px-6 lg:px-12">
-        <!-- Newsletter Signup Section -->
-        <div class="mb-24 flex flex-col md:flex-row justify-between items-center gap-8 bg-[#111111] p-10 md:p-16 rounded-[40px] border border-white/5">
-            <div class="md:max-w-xl text-center md:text-left">
-                <h3 class="text-3xl md:text-4xl font-bold mb-4">Sign up for our newsletter and join the growing Phantom community.</h3>
+<footer class="bg-black py-5 border-top border-white/10 mt-5">
+    <div class="container px-lg-5">
+        <div class="row g-5 mb-5 align-items-center">
+            <div class="col-lg-7">
+                <h3 class="fw-bold mb-3">Sign up for our newsletter and join the growing Phantom community.</h3>
             </div>
-            <form class="flex w-full md:w-auto">
-                <input type="email" placeholder="Your email address" class="px-8 py-4 rounded-l-full bg-black border border-white/10 focus:outline-none focus:border-accent text-white w-full md:w-80">
-                <button type="submit" class="bg-white hover:bg-gray-200 text-black font-bold px-10 py-4 rounded-r-full transition duration-300">
-                    Sign up
-                </button>
-            </form>
+            <div class="col-lg-5">
+                <form class="input-group">
+                    <input type="email" class="form-control bg-transparent border-secondary text-white rounded-pill-start py-2 px-4" placeholder="Your email address" style="border-radius: 50px 0 0 50px;">
+                    <button class="btn btn-light rounded-pill-end px-4 fw-bold" type="submit" style="border-radius: 0 50px 50px 0;">Sign up</button>
+                </form>
+            </div>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-24">
-            <!-- Product -->
-            <div>
-                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Product</h4>
-                <ul class="space-y-4">
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Download</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Security</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Support</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Feature Requests</a></li>
+        <div class="row g-4 mb-5 pt-5 border-top border-white/10">
+            <div class="col-6 col-md-3">
+                <h6 class="text-uppercase text-muted-phantom mb-4 small fw-bold">Product</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{% url 'home' %}" class="text-white text-decoration-none small">Download</a></li>
+                    <li class="mb-2"><a href="{% url 'features' %}" class="text-white text-decoration-none small">Security</a></li>
+                    <li class="mb-2"><a href="{% url 'contact' %}" class="text-white text-decoration-none small">Support</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Feature Requests</a></li>
                 </ul>
             </div>
-
-            <!-- Resources -->
-            <div>
-                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Resources</h4>
-                <ul class="space-y-4">
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Explore</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Learn</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Docs</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Taxes</a></li>
+            <div class="col-6 col-md-3">
+                <h6 class="text-uppercase text-muted-phantom mb-4 small fw-bold">Resources</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{% url 'explore' %}" class="text-white text-decoration-none small">Explore</a></li>
+                    <li class="mb-2"><a href="{% url 'learn' %}" class="text-white text-decoration-none small">Learn</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Blog</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Docs</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Taxes</a></li>
                 </ul>
             </div>
-
-            <!-- Company -->
-            <div>
-                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Company</h4>
-                <ul class="space-y-4">
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">About</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Press Kit</a></li>
+            <div class="col-6 col-md-3">
+                <h6 class="text-uppercase text-muted-phantom mb-4 small fw-bold">Company</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{% url 'about' %}" class="text-white text-decoration-none small">About</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Careers</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Press Kit</a></li>
                 </ul>
             </div>
-
-            <!-- Socials -->
-            <div>
-                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Socials</h4>
-                <ul class="space-y-4">
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">X.com</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Instagram</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">YouTube</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Reddit</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Podcast</a></li>
+            <div class="col-6 col-md-3">
+                <h6 class="text-uppercase text-muted-phantom mb-4 small fw-bold">Socials</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="https://x.com/phantom" target="_blank" class="text-white text-decoration-none small">X.com</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">LinkedIn</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Instagram</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">YouTube</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Reddit</a></li>
+                    <li class="mb-2"><a href="#" class="text-white text-decoration-none small">Podcast</a></li>
                 </ul>
             </div>
         </div>
 
-        <!-- Bottom Footer -->
-        <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
-            <div class="mb-4 md:mb-0">
-                &copy; {% now "Y" %} Phantom. All rights reserved.
-            </div>
-            <div class="flex space-x-8">
-                <a href="#" class="hover:text-white transition">Terms</a>
-                <a href="#" class="hover:text-white transition">Privacy</a>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-5 border-top border-white/10 text-muted-phantom small">
+            <p class="mb-3 mb-md-0">© {% now "Y" %} Phantom. All rights reserved.</p>
+            <div class="d-flex gap-4">
+                <a href="#" class="text-muted-phantom text-decoration-none">Terms</a>
+                <a href="#" class="text-muted-phantom text-decoration-none">Privacy</a>
             </div>
         </div>
     </div>

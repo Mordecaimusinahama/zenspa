@@ -1,0 +1,111 @@
+:root {
+    --phantom-purple: #AB9FF2;
+    --phantom-lime: #C4F042;
+    --phantom-dark: #000000;
+    --phantom-card: #111111;
+    --phantom-border: rgba(255, 255, 255, 0.1);
+    --phantom-muted: #999999;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--phantom-dark);
+    color: white;
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn-phantom-primary {
+    background-color: var(--phantom-purple);
+    color: black;
+    font-weight: 800;
+    border-radius: 50px;
+    padding: 1rem 2.5rem;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-phantom-primary:hover {
+    background-color: #9283e0;
+    transform: scale(1.05);
+    color: black;
+}
+
+.btn-phantom-outline {
+    background-color: transparent;
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    border: 1px solid var(--phantom-border);
+    transition: all 0.3s ease;
+}
+
+.btn-phantom-outline:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.phantom-card {
+    background-color: var(--phantom-card);
+    border: 1px solid var(--phantom-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.phantom-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.text-muted-phantom {
+    color: var(--phantom-muted);
+}
+
+.accent-text {
+    color: var(--phantom-purple);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+/* Navbar tweaks */
+.navbar-dark .navbar-nav .nav-link {
+    color: white;
+    font-weight: 500;
+    margin: 0 1rem;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.download-btn-nav {
+    background-color: white;
+    color: black;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.download-btn-nav:hover {
+    background-color: #e0e0e0;
+    color: black;
+}

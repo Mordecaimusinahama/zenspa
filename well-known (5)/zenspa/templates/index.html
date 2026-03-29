@@ -4,55 +4,61 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-24">
-    <!-- Gradient background effect -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/20 rounded-full blur-[120px] -z-10"></div>
+<section class="position-relative overflow-hidden d-flex align-items-center section-padding" style="min-height: 90vh;">
+    <!-- Background Blur Effect -->
+    <div class="position-absolute top-50 start-50 translate-middle rounded-circle bg-opacity-25" style="width: 800px; height: 800px; background-color: var(--phantom-purple); filter: blur(120px); z-index: -1;"></div>
 
-    <div class="container mx-auto px-6 text-center animate-fade-in">
-        <h1 class="text-6xl md:text-8xl font-bold mb-8 leading-[1.1] tracking-tight max-w-5xl mx-auto">
-            The crypto app <br>that'll take you places
-        </h1>
-        <p class="text-xl md:text-2xl mb-12 text-gray-400 max-w-2xl mx-auto">
-            Your home for trading crypto, <br class="hidden md:block">predictions, and more
-        </p>
-        <div class="flex flex-col sm:flex-row gap-6 justify-center">
-            <a href="#" class="bg-accent hover:bg-opacity-90 text-black font-extrabold py-5 px-12 rounded-full text-lg transition duration-300 shadow-xl">
-                Download Phantom
-            </a>
-        </div>
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="hero-title mb-5 animate-fade-in">
+                    The crypto app <br>that'll take you places
+                </h1>
+                <p class="h4 text-muted-phantom mb-5 mx-auto" style="max-width: 600px;">
+                    Your home for trading crypto, <br class="d-none d-md-block">predictions, and more
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <a href="#" class="btn btn-phantom-primary">
+                        Download Phantom
+                    </a>
+                </div>
 
-        <!-- Hero Mockup Placeholder -->
-        <div class="mt-20 relative max-w-4xl mx-auto border border-white/10 rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-b from-white/5 to-transparent">
-             <div class="aspect-video bg-neutral-900/50 flex items-center justify-center">
-                <span class="text-white/20 font-bold text-4xl">App Preview</span>
-             </div>
+                <!-- Hero Mockup Placeholder -->
+                <div class="mt-5 mx-auto border border-white/10 rounded-5 overflow-hidden shadow-lg bg-gradient-to-b from-white/5 to-transparent" style="max-width: 900px;">
+                    <div class="ratio ratio-21x9 bg-dark d-flex align-items-center justify-content-center">
+                        <span class="text-white opacity-25 fw-bold display-4">App Preview</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Trading Section -->
-<section class="py-24 bg-black">
-    <div class="container mx-auto px-6 lg:px-12">
-        <div class="grid lg:grid-cols-2 gap-20 items-center">
-            <div>
-                <span class="text-accent font-bold tracking-widest uppercase text-sm mb-4 block">Trading tools</span>
-                <h2 class="text-5xl md:text-6xl font-bold mb-8 leading-tight">Trading for everyone</h2>
-                <a href="#" class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-4 px-8 rounded-full transition duration-300">
+<section class="section-padding bg-black">
+    <div class="container px-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <span class="accent-text">Trading tools</span>
+                <h2 class="display-3 fw-bold mb-5">Trading for everyone</h2>
+                <a href="#" class="btn btn-phantom-outline">
                     See more
                 </a>
             </div>
-            <div class="grid gap-6">
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Buy and sell all types of crypto in an instant.</h3>
-                    <p class="text-gray-500">Fast, low-cost swaps directly in your wallet.</p>
-                </div>
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Find trending tokens, top traders, and apps.</h3>
-                    <p class="text-gray-500">Discover what's hot in the ecosystem.</p>
-                </div>
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Trade big moments in culture with Prediction Markets.</h3>
-                    <p class="text-gray-500">Bet on real-world outcomes with ease.</p>
+            <div class="col-lg-7">
+                <div class="d-grid gap-4">
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Buy and sell all types of crypto in an instant.</h3>
+                        <p class="text-muted-phantom mb-0">Fast, low-cost swaps directly in your wallet.</p>
+                    </div>
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Find trending tokens, top traders, and apps.</h3>
+                        <p class="text-muted-phantom mb-0">Discover what's hot in the ecosystem.</p>
+                    </div>
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Trade big moments in culture with Prediction Markets.</h3>
+                        <p class="text-muted-phantom mb-0">Bet on real-world outcomes with ease.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -60,27 +66,29 @@
 </section>
 
 <!-- Cash Section -->
-<section class="py-24 bg-black">
-    <div class="container mx-auto px-6 lg:px-12">
-        <div class="grid lg:grid-cols-2 gap-20 items-center">
-            <div class="order-2 lg:order-1 grid gap-6">
-                 <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">One home for all of your cash and crypto.</h3>
-                    <p class="text-gray-500">Manage your finances in one place.</p>
-                </div>
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Fund with tokens or your paycheck. Even pay friends.</h3>
-                    <p class="text-gray-500">Flexible ways to move your money.</p>
-                </div>
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Spend wherever Apple Pay, Google Pay, or VISA is accepted.</h3>
-                    <p class="text-gray-500">Use your crypto anywhere in the world.</p>
+<section class="section-padding bg-black">
+    <div class="container px-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 order-2 order-lg-1">
+                <div class="d-grid gap-4">
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">One home for all of your cash and crypto.</h3>
+                        <p class="text-muted-phantom mb-0">Manage your finances in one place.</p>
+                    </div>
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Fund with tokens or your paycheck. Even pay friends.</h3>
+                        <p class="text-muted-phantom mb-0">Flexible ways to move your money.</p>
+                    </div>
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Spend wherever Apple Pay, Google Pay, or VISA is accepted.</h3>
+                        <p class="text-muted-phantom mb-0">Use your crypto anywhere in the world.</p>
+                    </div>
                 </div>
             </div>
-            <div class="order-1 lg:order-2">
-                <span class="text-accent font-bold tracking-widest uppercase text-sm mb-4 block">Meet Phantom</span>
-                <h2 class="text-5xl md:text-6xl font-bold mb-8 leading-tight">Cash</h2>
-                <a href="#" class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-4 px-8 rounded-full transition duration-300">
+            <div class="col-lg-5 order-1 order-lg-2">
+                <span class="accent-text">Meet Phantom</span>
+                <h2 class="display-3 fw-bold mb-5">Cash</h2>
+                <a href="#" class="btn btn-phantom-outline">
                     See more
                 </a>
             </div>
@@ -89,28 +97,30 @@
 </section>
 
 <!-- Security Section -->
-<section class="py-24 bg-black">
-    <div class="container mx-auto px-6 lg:px-12">
-        <div class="grid lg:grid-cols-2 gap-20 items-center">
-            <div>
-                <span class="text-accent font-bold tracking-widest uppercase text-sm mb-4 block">Your security</span>
-                <h2 class="text-5xl md:text-6xl font-bold mb-8 leading-tight">Controlled by you, secured by us</h2>
-                <a href="#" class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-4 px-8 rounded-full transition duration-300">
+<section class="section-padding bg-black">
+    <div class="container px-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <span class="accent-text">Your security</span>
+                <h2 class="display-3 fw-bold mb-5">Controlled by you, secured by us</h2>
+                <a href="#" class="btn btn-phantom-outline">
                     See more
                 </a>
             </div>
-            <div class="grid gap-6">
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Self-custodial means you control your funds. We never have access.</h3>
-                    <p class="text-gray-500">You hold the keys, you control the crypto.</p>
-                </div>
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Our global Support team is here for you 24/7.</h3>
-                    <p class="text-gray-500">Always here to help you through anything.</p>
-                </div>
-                <div class="bg-[#111111] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition group">
-                    <h3 class="text-2xl font-bold mb-3">Scam detection flags malicious transactions instantly.</h3>
-                    <p class="text-gray-500">Built-in protection for your peace of mind.</p>
+            <div class="col-lg-7">
+                <div class="d-grid gap-4">
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Self-custodial means you control your funds. We never have access.</h3>
+                        <p class="text-muted-phantom mb-0">You hold the keys, you control the crypto.</p>
+                    </div>
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Our global Support team is here for you 24/7.</h3>
+                        <p class="text-muted-phantom mb-0">Always here to help you through anything.</p>
+                    </div>
+                    <div class="phantom-card">
+                        <h3 class="h4 fw-bold mb-3">Scam detection flags malicious transactions instantly.</h3>
+                        <p class="text-muted-phantom mb-0">Built-in protection for your peace of mind.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -118,20 +128,20 @@
 </section>
 
 <!-- Social Proof -->
-<section class="py-24 bg-black text-center border-y border-white/10">
-    <div class="container mx-auto px-6">
-        <h2 class="text-4xl md:text-5xl font-bold mb-8">Trusted by a community of 20+ million users. It’s more than a wallet.</h2>
+<section class="section-padding bg-black text-center border-top border-bottom border-white/10">
+    <div class="container px-lg-5">
+        <h2 class="h1 fw-bold mb-0">Trusted by a community of 20+ million users. It’s more than a wallet.</h2>
     </div>
 </section>
 
 <!-- Final CTA Section -->
-<section class="py-32 bg-black relative overflow-hidden">
-     <!-- Gradient background effect -->
-    <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[120px] -z-10"></div>
+<section class="section-padding bg-black position-relative overflow-hidden">
+    <!-- Background Blur Effect -->
+    <div class="position-absolute bottom-0 end-0 rounded-circle bg-opacity-10" style="width: 600px; height: 600px; background-color: var(--phantom-purple); filter: blur(120px); z-index: -1;"></div>
 
-    <div class="container mx-auto px-6 text-center">
-        <h2 class="text-6xl md:text-8xl font-bold mb-12 tracking-tight">Get started.<br>Download Phantom.</h2>
-        <a href="#" class="inline-block bg-accent hover:bg-opacity-90 text-black font-extrabold py-5 px-16 rounded-full text-lg transition duration-300 shadow-xl">
+    <div class="container text-center">
+        <h2 class="hero-title mb-5">Get started.<br>Download Phantom.</h2>
+        <a href="#" class="btn btn-phantom-primary px-lg-5">
             Download Phantom
         </a>
     </div>
