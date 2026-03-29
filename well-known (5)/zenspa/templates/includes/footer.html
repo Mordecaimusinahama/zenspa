@@ -1,93 +1,75 @@
-<footer class="bg-dark text-white py-12">
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <!-- Company Info -->
-            <div>
-                <h3 class="text-xl font-serif font-bold mb-6">ZEN Spa</h3>
-                <p class="mb-4 text-gray-300">Experience ultimate relaxation and rejuvenation at our luxury spa in Strathaven.</p>
-                <div class="flex space-x-4">
-                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
-
-                    </a>
-                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
-                        <i class="i class="fab fa-tiktok"></i>
-                    </a>
-                </div>
+<footer class="bg-black text-white pt-24 pb-12 border-t border-white/5">
+    <div class="container mx-auto px-6 lg:px-12">
+        <!-- Newsletter Signup Section -->
+        <div class="mb-24 flex flex-col md:flex-row justify-between items-center gap-8 bg-[#111111] p-10 md:p-16 rounded-[40px] border border-white/5">
+            <div class="md:max-w-xl text-center md:text-left">
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">Sign up for our newsletter and join the growing Phantom community.</h3>
             </div>
+            <form class="flex w-full md:w-auto">
+                <input type="email" placeholder="Your email address" class="px-8 py-4 rounded-l-full bg-black border border-white/10 focus:outline-none focus:border-accent text-white w-full md:w-80">
+                <button type="submit" class="bg-white hover:bg-gray-200 text-black font-bold px-10 py-4 rounded-r-full transition duration-300">
+                    Sign up
+                </button>
+            </form>
+        </div>
 
-            <!-- Quick Links -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-24">
+            <!-- Product -->
             <div>
-                <h3 class="text-xl font-serif font-bold mb-6">Quick Links</h3>
-                <ul class="space-y-3">
-                    <li><a href="{% url 'home' %}" class="text-gray-300 hover:text-accent transition duration-300">Home</a></li>
-                    <li><a href="{% url 'about' %}" class="text-gray-300 hover:text-accent transition duration-300">About Us</a></li>
-                    <li><a href="{% url 'services:list' %}" class="text-gray-300 hover:text-accent transition duration-300">Services</a></li>
-                    <li><a href="{% url 'booking:book' %}" class="text-gray-300 hover:text-accent transition duration-300">Book Appointment</a></li>
-                    <li><a href="{% url 'contact' %}" class="text-gray-300 hover:text-accent transition duration-300">Contact Us</a></li>
+                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Product</h4>
+                <ul class="space-y-4">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Download</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Security</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Support</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Feature Requests</a></li>
                 </ul>
             </div>
 
-            <!-- Services -->
+            <!-- Resources -->
             <div>
-                <h3 class="text-xl font-serif font-bold mb-6">Our Services</h3>
-                <ul class="space-y-3">
-                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Aromatherapy Massage</a></li>
-                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Hot Stone Therapy</a></li>
-                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Luxury Facials</a></li>
-                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Body Treatments</a></li>
-                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Manicure & Pedicure</a></li>
+                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Resources</h4>
+                <ul class="space-y-4">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Explore</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Learn</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Docs</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Taxes</a></li>
                 </ul>
             </div>
 
-            <!-- Contact Info -->
+            <!-- Company -->
             <div>
-                <h3 class="text-xl font-serif font-bold mb-6">Contact Info</h3>
-                <div class="space-y-4">
-                    <div class="flex items-start">
-                        <i class="fas fa-map-marker-alt text-accent mt-1 mr-3"></i>
-                        <p class="text-gray-300">{{ company_info.address }}</p>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-phone text-accent mr-3"></i>
-                        <a href="tel:{{ company_info.phone }}" class="text-gray-300 hover:text-accent transition duration-300">{{ company_info.phone }}</a>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-envelope text-accent mr-3"></i>
-                        <a href="mailto:{{ company_info.email }}" class="text-gray-300 hover:text-accent transition duration-300">{{ company_info.email }}</a>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-clock text-accent mr-3"></i>
-                        <p class="text-gray-300">{{ company_info.business_hours }}</p>
-                    </div>
-                </div>
+                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Company</h4>
+                <ul class="space-y-4">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">About</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Press Kit</a></li>
+                </ul>
+            </div>
+
+            <!-- Socials -->
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Socials</h4>
+                <ul class="space-y-4">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">X.com</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Instagram</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">YouTube</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Reddit</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition">Podcast</a></li>
+                </ul>
             </div>
         </div>
 
-        <!-- Newsletter Signup -->
-        <div class="mt-12 pt-8 border-t border-gray-700">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-4 md:mb-0">
-                    <h4 class="text-lg font-semibold mb-2">Subscribe to Our Newsletter</h4>
-                    <p class="text-gray-300">Get updates on special offers and spa events</p>
-                </div>
-                <form class="flex w-full md:w-auto">
-                    <input type="email" placeholder="Your email address" class="px-4 py-2 rounded-l-full focus:outline-none text-dark w-full md:w-64">
-                    <button type="submit" class="bg-accent hover:bg-opacity-90 text-white font-semibold px-6 py-2 rounded-r-full transition duration-300">
-                        Subscribe
-                    </button>
-                </form>
+        <!-- Bottom Footer -->
+        <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+            <div class="mb-4 md:mb-0">
+                &copy; {% now "Y" %} Phantom. All rights reserved.
             </div>
-        </div>
-
-        <!-- Copyright -->
-        <div class="mt-8 pt-6 border-t border-gray-700 text-center text-gray-400">
-            <p>&copy; {% now "Y" %} ZEN Spa. All rights reserved.</p>
+            <div class="flex space-x-8">
+                <a href="#" class="hover:text-white transition">Terms</a>
+                <a href="#" class="hover:text-white transition">Privacy</a>
+            </div>
         </div>
     </div>
 </footer>

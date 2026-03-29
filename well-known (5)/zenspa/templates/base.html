@@ -3,12 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ZEN Spa | Beauty  • Relaxation  • Self-Care
-💆‍♀️ Lash Extensions • Nails • Skincare • Wigs • Makeup
-📍 Harare, Zimbabwe{% endblock %}</title>
-    <meta name="description" content="Zimbabwe's premier nail salon. Experience luxury nail treatments, gel extensions, 3D designs, and spa services in a tranquil environment.">
-    <meta name="keywords" content="Zenspa Zimbabwe, nail art Harare, gel nails, luxury manicure, pedicure Highlands, nail spa, 3D nail designs">
-    
+    <title>{% block title %}Phantom | The crypto app that'll take you places{% endblock %}</title>
+    <meta name="description" content="Phantom is a friendly crypto wallet for Solana, Ethereum, and Bitcoin. Buy, sell, and trade tokens with ease.">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -16,71 +13,51 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#FFFFF',
-                        secondary: '#FFFFFF',
-                        accent: '#5c403c' ,
-                        pink: {
-                            light: '#FFFFFF',
-                            medium: '#F8C3C9',
-                            dark: '#5c4038'
-                        },
-                        lilac: '#D6C9E6',
-                        gold: '#5D4037',
-                        dark: '#5D4037',
-                        light: '#FFFFFF',
+                        primary: '#000000',
+                        secondary: '#1C1C1C',
+                        accent: '#AB9FF2', // Purple color from Phantom
+                        lime: '#C4F042', // Lime green color from Phantom
+                        dark: '#0B0B0B',
+                        light: '#F5F5F5',
+                        muted: '#999999',
                     },
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
                     },
                     animation: {
                         'fade-in': 'fadeIn 0.5s ease-in-out',
-                        'float': 'float 3s ease-in-out infinite',
                     },
                     keyframes: {
                         fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
                         },
                     },
                 }
             }
         }
     </script>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     {% block extra_css %}{% endblock %}
 </head>
-<body class="font-sans bg-light text-dark min-h-screen flex flex-col">
+<body class="font-sans bg-black text-white min-h-screen flex flex-col">
     {% include 'includes/navbar.html' %}
-    
+
     <main class="flex-grow">
         {% include 'includes/messages.html' %}
         {% block content %}{% endblock %}
     </main>
-    
+
     {% include 'includes/footer.html' %}
-    
-    <!-- WhatsApp Chat Widget -->
-    <div class="fixed bottom-6 right-6 z-40">
-        <a href="https://wa.me/263786907732?text=Hello%20ZEN%20Spa,%20I'd%20like%20to%20book%20a%20nail%20appointment" 
-           target="_blank" 
-           class="bg-[#25D366] hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 transform hover:scale-110">
-            <i class="fab fa-whatsapp text-2xl"></i>
-        </a>
-    </div>
-    
+
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.12.0/cdn.min.js"></script>
     {% block extra_js %}{% endblock %}

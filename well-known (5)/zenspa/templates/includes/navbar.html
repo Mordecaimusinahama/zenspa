@@ -1,76 +1,59 @@
-<!-- Top Announcement Bar
-<div class="bg-pink-dark text-white text-center py-2 px-4">
-    <p class="text-sm">Zimbabwe's premier nail salon - Now with multiple locations in Harare!</p>
-</div>-->
 {% load static %}
-<nav x-data="{ open: false }" class="bg-white shadow-md sticky top-0 w-full z-50">
-    <div class="container mx-auto px-4">
-        <div class="flex justify-between items-center py-4">
+<nav x-data="{ open: false }" class="bg-black border-b border-white/10 sticky top-0 w-full z-50">
+    <div class="container mx-auto px-6 lg:px-12">
+        <div class="flex justify-between items-center py-5">
             <!-- Logo -->
             <a href="{% url 'home' %}" class="flex items-center space-x-2">
-                <!-- Round logo image -->
-                <div class="rounded-full overflow-hidden border-2 border-gold">
-                    <img src="{% static 'images/logo.webp' %}" alt="ZEN Spa Logo" class="h-10 w-10 object-cover">
-                </div>
-                <!-- Keep the text logo -->
-                <span class="text-xl font-serif font-bold text-dark">ZEN Spa</span>
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z" fill="#AB9FF2"/>
+                    <path d="M16 26.5C21.799 26.5 26.5 21.799 26.5 16C26.5 10.201 21.799 5.5 16 5.5C10.201 5.5 5.5 10.201 5.5 16C5.5 21.799 10.201 26.5 16 26.5Z" fill="white"/>
+                    <path d="M16 22.5C19.5899 22.5 22.5 19.5899 22.5 16C22.5 12.4101 19.5899 9.5 16 9.5C12.4101 9.5 9.5 12.4101 9.5 16C9.5 19.5899 12.4101 22.5 16 22.5Z" fill="#AB9FF2"/>
+                </svg>
+                <span class="text-xl font-bold tracking-tight">Phantom</span>
             </a>
 
             <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="{% url 'home' %}" class="text-dark hover:text-gold transition duration-300 font-medium">Home</a>
-                <a href="{% url 'about' %}" class="text-dark hover:text-gold transition duration-300 font-medium">About</a>
-
-                <!-- Services Dropdown -->
+            <div class="hidden md:flex items-center space-x-10">
                 <div class="relative group">
-                    <button class="text-dark hover:text-gold transition duration-300 font-medium flex items-center">
-                        Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    <button class="text-white hover:text-white/70 transition duration-300 font-medium flex items-center">
+                        Features <i class="fas fa-chevron-down ml-1 text-[10px] opacity-50"></i>
                     </button>
-                    <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                        <a href="{% url 'core:zen_spa' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">Zen Spa Services</a>
-                        <a href="{% url 'core:nails_by_zen' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">Nails by Zen</a>
-                        <a href="{% url 'core:medical_massage' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">Medical Massage</a>
-                        <a href="{% url 'services:list' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">All Services</a>
+                    <!-- Simple Dropdown -->
+                    <div class="absolute left-0 mt-3 w-48 bg-[#1C1C1C] rounded-xl shadow-2xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 border border-white/5">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5">Trade</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5">Earn</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5">Bridge</a>
                     </div>
                 </div>
+                <a href="#" class="text-white hover:text-white/70 transition duration-300 font-medium">Learn</a>
+                <a href="#" class="text-white hover:text-white/70 transition duration-300 font-medium">Explore</a>
+                <a href="#" class="text-white hover:text-white/70 transition duration-300 font-medium">Company</a>
+                <a href="#" class="text-white hover:text-white/70 transition duration-300 font-medium">Developers</a>
+                <a href="#" class="text-white hover:text-white/70 transition duration-300 font-medium">Support</a>
 
-                <a href="{% url 'blog:home' %}" class="text-dark hover:text-gold transition duration-300 font-medium">Blog</a>
-                <a href="{% url 'contact' %}" class="text-dark hover:text-gold transition duration-300 font-medium">Contact</a>
-                <a href="https://zenspazw.setmore.com" target="_blank" class="bg-pink-dark hover:bg-pink-medium text-white font-semibold py-2 px-6 rounded-full transition duration-300 transform hover:scale-105">
-                    Book Now
+                <a href="#" class="bg-white text-black hover:bg-gray-200 font-bold py-2.5 px-6 rounded-full transition duration-300">
+                    Download
                 </a>
             </div>
 
             <!-- Mobile menu button -->
             <div @click="open = !open" class="md:hidden">
-                <button class="text-dark focus:outline-none">
+                <button class="text-white focus:outline-none">
                     <i :class="{'fas fa-times': open, 'fas fa-bars': !open }" class="text-2xl"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Menu -->
-        <div x-show="open" @click.away="open = false" class="md:hidden pb-4">
-            <a href="{% url 'home' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">Home</a>
-            <a href="{% url 'about' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">About</a>
-
-            <!-- Services Submenu for Mobile -->
-            <div x-data="{ open: false }" class="pl-4 border-l-2 border-pink-light ml-2">
-                <button @click="open = !open" class="text-dark font-medium py-2 w-full text-left">
-                    Services <i :class="{'fas fa-chevron-down': !open, 'fas fa-chevron-up': open}" class="ml-1 text-xs"></i>
-                </button>
-                <div x-show="open" class="pl-4">
-                    <a href="{% url 'core:zen_spa' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">Zen Spa Services</a>
-                    <a href="{% url 'core:nails_by_zen' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">Nails by Zen</a>
-                    <a href="{% url 'core:medical_massage' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">Medical Massage</a>
-                    <a href="{% url 'services:list' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">All Services</a>
-                </div>
-            </div>
-
-            <a href="{% url 'blog:home' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">Blog</a>
-            <a href="{% url 'contact' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">Contact</a>
-            <a href="https://zenspazw.setmore.com" target="_blank" class="mt-4 inline-block bg-pink-dark hover:bg-pink-medium text-white font-semibold py-2 px-6 rounded-full transition duration-300">
-                Book Now
+        <div x-show="open" @click.away="open = false" x-transition class="md:hidden pb-6">
+            <a href="#" class="block py-3 text-white font-medium">Features</a>
+            <a href="#" class="block py-3 text-white font-medium">Learn</a>
+            <a href="#" class="block py-3 text-white font-medium">Explore</a>
+            <a href="#" class="block py-3 text-white font-medium">Company</a>
+            <a href="#" class="block py-3 text-white font-medium">Developers</a>
+            <a href="#" class="block py-3 text-white font-medium">Support</a>
+            <a href="#" class="mt-4 block text-center bg-white text-black font-bold py-3 px-6 rounded-full transition duration-300">
+                Download
             </a>
         </div>
     </div>
