@@ -1,77 +1,56 @@
-<!-- Top Announcement Bar
-<div class="bg-pink-dark text-white text-center py-2 px-4">
-    <p class="text-sm">Zimbabwe's premier nail salon - Now with multiple locations in Harare!</p>
-</div>-->
-{% load static %}
-<nav x-data="{ open: false }" class="bg-white shadow-md sticky top-0 w-full z-50">
-    <div class="container mx-auto px-4">
-        <div class="flex justify-between items-center py-4">
-            <!-- Logo -->
-            <a href="{% url 'home' %}" class="flex items-center space-x-2">
-                <!-- Round logo image -->
-                <div class="rounded-full overflow-hidden border-2 border-gold">
-                    <img src="{% static 'images/logo.webp' %}" alt="ZEN Spa Logo" class="h-10 w-10 object-cover">
-                </div>
-                <!-- Keep the text logo -->
-                <span class="text-xl font-serif font-bold text-dark">ZEN Spa</span>
-            </a>
+<nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-white/10 py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-2">
+                <path d="M16 2L2 9L16 16L30 9L16 2Z" fill="#AB9FF2"/>
+                <path d="M2 23L16 30L30 23V9L16 16L2 9V23Z" fill="#AB9FF2" fill-opacity="0.8"/>
+            </svg>
+            <span class="fw-bold h4 mb-0" style="letter-spacing: -1px;">Phantom</span>
+        </a>
 
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="{% url 'home' %}" class="text-dark hover:text-gold transition duration-300 font-medium">Home</a>
-                <a href="{% url 'about' %}" class="text-dark hover:text-gold transition duration-300 font-medium">About</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#phantomNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                <!-- Services Dropdown -->
-                <div class="relative group">
-                    <button class="text-dark hover:text-gold transition duration-300 font-medium flex items-center">
-                        Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
-                    </button>
-                    <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                        <a href="{% url 'core:zen_spa' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">Zen Spa Services</a>
-                        <a href="{% url 'core:nails_by_zen' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">Nails by Zen</a>
-                        <a href="{% url 'core:medical_massage' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">Medical Massage</a>
-                        <a href="{% url 'services:list' %}" class="block px-4 py-2 text-sm text-dark hover:bg-pink-light">All Services</a>
-                    </div>
-                </div>
-
-                <a href="{% url 'blog:home' %}" class="text-dark hover:text-gold transition duration-300 font-medium">Blog</a>
-                <a href="{% url 'contact' %}" class="text-dark hover:text-gold transition duration-300 font-medium">Contact</a>
-                <a href="https://zenspazw.setmore.com" target="_blank" class="bg-pink-dark hover:bg-pink-medium text-white font-semibold py-2 px-6 rounded-full transition duration-300 transform hover:scale-105">
-                    Book Now
-                </a>
+        <div class="collapse navbar-collapse" id="phantomNavbar">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Features
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark bg-black border-secondary">
+                        <li><a class="dropdown-item" href="{% url 'features' %}">Overview</a></li>
+                        <li><a class="dropdown-item" href="{% url 'features' %}">Trading</a></li>
+                        <li><a class="dropdown-item" href="{% url 'features' %}">Cash</a></li>
+                        <li><a class="dropdown-item" href="{% url 'features' %}">Security</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'learn' %}">Learn</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'explore' %}">Explore</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Company
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark bg-black border-secondary">
+                        <li><a class="dropdown-item" href="{% url 'about' %}">About</a></li>
+                        <li><a class="dropdown-item" href="#">Careers</a></li>
+                        <li><a class="dropdown-item" href="#">Blog</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Developers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contact' %}">Support</a>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="#" class="download-btn-nav">Download</a>
             </div>
-
-            <!-- Mobile menu button -->
-            <div @click="open = !open" class="md:hidden">
-                <button class="text-dark focus:outline-none">
-                    <i :class="{'fas fa-times': open, 'fas fa-bars': !open }" class="text-2xl"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div x-show="open" @click.away="open = false" class="md:hidden pb-4">
-            <a href="{% url 'home' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">Home</a>
-            <a href="{% url 'about' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">About</a>
-
-            <!-- Services Submenu for Mobile -->
-            <div x-data="{ open: false }" class="pl-4 border-l-2 border-pink-light ml-2">
-                <button @click="open = !open" class="text-dark font-medium py-2 w-full text-left">
-                    Services <i :class="{'fas fa-chevron-down': !open, 'fas fa-chevron-up': open}" class="ml-1 text-xs"></i>
-                </button>
-                <div x-show="open" class="pl-4">
-                    <a href="{% url 'core:zen_spa' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">Zen Spa Services</a>
-                    <a href="{% url 'core:nails_by_zen' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">Nails by Zen</a>
-                    <a href="{% url 'core:medical_massage' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">Medical Massage</a>
-                    <a href="{% url 'services:list' %}" class="block py-2 text-dark hover:text-gold transition duration-300 text-sm">All Services</a>
-                </div>
-            </div>
-
-            <a href="{% url 'blog:home' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">Blog</a>
-            <a href="{% url 'contact' %}" class="block py-2 text-dark hover:text-gold transition duration-300 font-medium">Contact</a>
-            <a href="https://zenspazw.setmore.com" target="_blank" class="mt-4 inline-block bg-pink-dark hover:bg-pink-medium text-white font-semibold py-2 px-6 rounded-full transition duration-300">
-                Book Now
-            </a>
         </div>
     </div>
 </nav>
