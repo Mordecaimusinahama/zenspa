@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-24 bg-brand-cream">
+    <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl font-serif font-bold text-brand-dark mb-12 text-center">Localized Resources</h1>
+
+            <div class="space-y-16">
+                <!-- Zimbabwe Section -->
+                <div>
+                    <h2 class="text-3xl font-serif font-bold text-brand-purple mb-8 border-b border-brand-rose/20 pb-4">Zimbabwe</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm">
+                            <h3 class="font-bold text-brand-dark mb-4 uppercase tracking-widest text-xs">Public Health</h3>
+                            <p class="text-sm text-brand-dark/70 mb-4">Contact your local clinic or hospital for reproductive health services.</p>
+                            <p class="text-sm font-bold">Parirenyatwa Group of Hospitals</p>
+                            <p class="text-xs text-brand-dark/50">Mazowe St, Harare | +263 242 701 555</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm">
+                            <h3 class="font-bold text-brand-dark mb-4 uppercase tracking-widest text-xs">Family Planning</h3>
+                            <p class="text-sm text-brand-dark/70 mb-4">Zimbabwe National Family Planning Council (ZNFPC).</p>
+                            <p class="text-sm font-bold">Head Office, Spilhaus Harare</p>
+                            <p class="text-xs text-brand-dark/50">+263 242 660 411</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SADC Regional Info -->
+                <div>
+                    <h2 class="text-3xl font-serif font-bold text-brand-purple mb-8 border-b border-brand-rose/20 pb-4">SADC Regional Resources</h2>
+                    <div class="bg-brand-dark text-brand-cream p-10 rounded-3xl">
+                        <p class="mb-8 italic leading-relaxed">Connecting women across Southern Africa with essential health information and support networks.</p>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div>
+                                <h4 class="text-brand-rose font-bold text-xs uppercase tracking-widest mb-4">South Africa</h4>
+                                <p class="text-xs">Department of Health: 0800 029 999</p>
+                            </div>
+                            <div>
+                                <h4 class="text-brand-rose font-bold text-xs uppercase tracking-widest mb-4">Zambia</h4>
+                                <p class="text-xs">Ministry of Health: 909 (Toll Free)</p>
+                            </div>
+                            <div>
+                                <h4 class="text-brand-rose font-bold text-xs uppercase tracking-widest mb-4">Botswana</h4>
+                                <p class="text-xs">Ministry of Health: 0800 600 740</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

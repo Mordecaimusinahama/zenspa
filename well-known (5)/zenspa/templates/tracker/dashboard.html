@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-24 bg-brand-cream">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl font-serif font-bold text-brand-dark mb-12">Dashboard</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Current Status -->
+            <div class="bg-white p-10 rounded-3xl shadow-sm border border-brand-rose/10">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-brand-dark/40 mb-6">Current Status</h3>
+                {% if cycle_day %}
+                    <p class="text-4xl font-serif text-brand-purple mb-2">Day {{ cycle_day }}</p>
+                    <p class="text-sm text-brand-dark/60 italic">Ongoing Cycle</p>
+                {% else %}
+                    <p class="text-xl text-brand-dark/60 italic">No Active Cycle</p>
+                {% endif %}
+            </div>
+
+            <!-- Action -->
+            <div class="bg-brand-purple p-10 rounded-3xl shadow-xl flex flex-col justify-center">
+                <h3 class="text-brand-cream font-serif text-2xl mb-6">Daily Wellness</h3>
+                <a href="{% url 'tracker:log_daily' %}" class="bg-brand-cream text-brand-purple px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-rose hover:text-brand-cream transition duration-300">
+                    Add Log Entry
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="bg-white p-10 rounded-3xl shadow-sm border border-brand-rose/10">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-brand-dark/40 mb-6">Last Period</h3>
+                {% if latest_cycle %}
+                    <p class="text-xl font-serif text-brand-dark mb-2">{{ latest_cycle.start_date|date:"M d, Y" }}</p>
+                {% else %}
+                    <p class="text-xl text-brand-dark/60 italic">No Data Yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

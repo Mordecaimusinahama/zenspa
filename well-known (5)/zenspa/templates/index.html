@@ -3,205 +3,84 @@
 {% load static %}
 
 {% block content %}
-<!-- Hero Section with 3D Slider -->
-<section class="relative h-screen flex items-center overflow-hidden">
-    <!-- 3D Image Slider -->
-    <div class="absolute inset-0 z-0">
-        <div class="swiper-container h-full">
-            <div class="swiper-wrapper">
-                <!-- Slide 1 - Spa Treatment -->
-                <div class="swiper-slide">
-                    <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"><br></div>
-                    <img src="{% static 'images/massage3.webp' %}" alt="Welcome to zenspa image" class="w-full h-full ">
-                </div>
-                
-            </div>
-        </div>
-    </div>
-
-    <!-- Content Overlay -->
+<!-- Hero Section - Dashboard Style -->
+<section class="relative bg-brand-cream py-24 overflow-hidden border-b border-brand-rose/10">
     <div class="container mx-auto px-4 relative z-10">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div class="text-white animate-fade-in">
-                <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">
-                    Where <span class="text-white">Serenity</span> Meets <span class="text-white">Sophistication</span>
-                </h1>
-                <p class="text-xl md:text-2xl mb-8 opacity-90">
-                    Experience Zimbabwe's premier luxury spa sanctuary, where every treatment is a journey into pure bliss and transformation.
+        <div class="max-w-4xl mx-auto text-center">
+            <h4 class="text-xs font-bold uppercase tracking-[0.3em] text-brand-purple mb-6 animate-fade-in">Wellness in Harmony</h4>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-brand-dark mb-8 leading-tight animate-fade-in">
+                Aligning with your <span class="italic text-brand-purple">natural rhythm</span>.
+            </h1>
+            <p class="text-lg md:text-xl text-brand-dark/70 mb-12 max-w-2xl mx-auto leading-relaxed animate-fade-in">
+                Mwedzi provides a sophisticated, localized experience for tracking your cycle and understanding your health, tailored for women in Zimbabwe and the SADC region.
+            </p>
+            
+            <!-- Quick Actions Dashboard -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in" style="animation-delay: 0.2s">
+                <div class="bg-white p-10 rounded-2xl border border-brand-rose/10 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-serif text-2xl text-brand-dark mb-4">Current Status</h3>
+                    <p class="text-brand-purple font-bold text-lg mb-2">Cycle Day 14</p>
+                    <p class="text-xs uppercase tracking-widest text-brand-dark/40">Ovulation Predicted</p>
+                </div>
+
+                <div class="bg-brand-purple p-10 rounded-2xl shadow-xl transform hover:scale-[1.02] transition-transform flex flex-col justify-center">
+                    <h3 class="font-serif text-2xl text-brand-cream mb-6">Log Today</h3>
+                    <button class="bg-brand-cream text-brand-purple px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-brand-rose hover:text-brand-cream transition duration-300">
+                        Add Entry
+                    </button>
+                </div>
+
+                <div class="bg-white p-10 rounded-2xl border border-brand-rose/10 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-serif text-2xl text-brand-dark mb-4">Next Period</h3>
+                    <p class="text-brand-dark font-bold text-lg mb-2">In 12 Days</p>
+                    <p class="text-xs uppercase tracking-widest text-brand-dark/40">Estimated: Oct 28</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decor -->
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-brand-rose/5 -skew-x-12 transform translate-x-1/2"></div>
+</section>
+
+<!-- Features Section -->
+<section class="py-24 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mb-8">Developed in Zimbabwe, <br>for the SADC region.</h2>
+                <p class="text-brand-dark/70 text-lg leading-relaxed mb-8">
+                    We understand the unique health landscape of Southern Africa. Mwedzi combines global science with local insights to provide wellness tracking that truly resonates.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{% url 'booking:book' %}" class="bg-gold hover:bg-opacity-90 text-white font-semibold py-4 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105 shadow-2xl">
-                        Begin Your Journey
-                    </a>
-                    <a href="{% url 'services:list' %}" class="border-2 border-white text-white hover:bg-white hover:text-dark font-semibold py-4 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
-                        Explore Services
-                    </a>
+                <ul class="space-y-6">
+                    <li class="flex items-start space-x-4">
+                        <span class="w-6 h-6 rounded-full bg-brand-rose/20 flex items-center justify-center text-brand-purple shrink-0 mt-1">
+                            <i class="fas fa-check text-[10px]"></i>
+                        </span>
+                        <p class="text-brand-dark/80 font-medium">Localized clinic & healthcare directories.</p>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <span class="w-6 h-6 rounded-full bg-brand-rose/20 flex items-center justify-center text-brand-purple shrink-0 mt-1">
+                            <i class="fas fa-check text-[10px]"></i>
+                        </span>
+                        <p class="text-brand-dark/80 font-medium">Offline functionality for consistent access.</p>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <span class="w-6 h-6 rounded-full bg-brand-rose/20 flex items-center justify-center text-brand-purple shrink-0 mt-1">
+                            <i class="fas fa-check text-[10px]"></i>
+                        </span>
+                        <p class="text-brand-dark/80 font-medium">Privacy-first approach with local data standards.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative">
+                <div class="aspect-[4/5] bg-brand-cream rounded-3xl overflow-hidden border border-brand-rose/10 shadow-2xl">
+                    <div class="absolute inset-0 flex items-center justify-center text-brand-rose/20 text-9xl font-serif">MW</div>
+                    <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Wellness" class="w-full h-full object-cover mix-blend-multiply opacity-60">
                 </div>
-            </div>
-            
-            <!-- Stats Card -->
-           
-        </div>
-    </div>
-
-    <!-- Scroll Indicator -->
-   
-</section>
-
-<!-- Intro Section -->
-<section class="py-20 bg-white">
-    <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Find Your Inner Peace</h2>
-            <div class="w-24 h-1 bg-gold mx-auto mb-6"><br></div>
-            <p class="text-xl text-gray-700 max-w-3xl mx-auto">Discover the art of relaxation in our luxurious sanctuary designed for your complete rejuvenation</p>
-        </div>
-        
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="text-center p-8 rounded-2xl bg-pink-light transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
-                <div class="text-5xl text-gold mb-6">
-                    
-                <br></div>
-                <h3 class="text-2xl font-serif font-semibold mb-4">Luxury Treatments</h3>
-                <p class="text-gray-600">Indulge in our premium spa treatments designed to rejuvenate your body and mind with the finest techniques.</p>
-            </div>
-            
-            <div class="text-center p-8 rounded-2xl bg-lilac/30 transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
-                <div class="text-5xl text-gold mb-6">
-                    
-                <br></div>
-                <h3 class="text-2xl font-serif font-semibold mb-4">Expert Therapists</h3>
-                <p class="text-gray-600">Our skilled therapists are dedicated to providing you with an exceptional, personalized experience.</p>
-            </div>
-            
-            <div class="text-center p-8 rounded-2xl bg-pink-light transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
-                <div class="text-5xl text-gold mb-6">
-                    
-                <br></div>
-                <h3 class="text-2xl font-serif font-semibold mb-4">Natural Products</h3>
-                <p class="text-gray-600">We use only the finest natural products to ensure the best care for your skin and overall well-being.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Featured Services -->
-<section class="py-20 bg-gradient-to-br from-pink-light to-lilac/30">
-    <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Signature Experiences</h2>
-            <p class="text-xl text-gray-700 max-w-3xl mx-auto">Discover our most sought-after treatments designed to pamper and rejuvenate</p>
-            <div class="w-24 h-1 bg-gold mx-auto mt-6"><br></div>
-        </div>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Service 1 -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105 group">
-                <div class="h-60 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('{% static 'images/massage3.webp' %}');"><br></div>
-                <div class="p-6">
-                    <h3 class="text-xl font-serif font-semibold mb-2">Russian Manicure Gel</h3>
-                    <p class="text-gray-600 mb-4">A soothing massage with essential oils to relax your mind and body.</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-gold font-bold text-lg"></span>
-                        <a href="{% url 'booking:book' %}" class="text-dark hover:text-gold font-semibold flex items-center">
-                            Book Now 
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Service 2 -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105 group">
-                <div class="h-60 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('{% static 'images/massage3.webp' %}');"><br></div>
-                <div class="p-6">
-                    <h3 class="text-xl font-serif font-semibold mb-2">Glow Facial</h3>
-                    <p class="text-gray-600 mb-4">Heated stones are used to massage and relax tight muscles.</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-gold font-bold text-lg"></span>
-                        <a href="{% url 'booking:book' %}" class="text-dark hover:text-gold font-semibold flex items-center">
-                            Book Now 
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Service 3 -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105 group">
-                <div class="h-60 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('{% static 'images/massage3.webp' %}');"><br></div>
-                <div class="p-6">
-                    <h3 class="text-xl font-serif font-semibold mb-2">Japanese  Pedicure</h3>
-                    <p class="text-gray-600 mb-4">A premium facial treatment to rejuvenate and nourish your skin.</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-gold font-bold text-lg"></span>
-                        <a href="{% url 'booking:book' %}" class="text-dark hover:text-gold font-semibold flex items-center">
-                            Book Now 
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-       
-    </div>
-</section>
-
-
-
-<!-- Testimonials -->
-<section class="py-20 bg-gradient-to-br from-lilac/20 to-pink-light/30">
-    <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Client Love Stories</h2>
-            <div class="w-24 h-1 bg-gold mx-auto mb-6"><br></div>
-            <p class="text-xl text-gray-700 max-w-3xl mx-auto">Hear what our cherished clients have to say about their ZEN Spa experience</p>
-        </div>
-        
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                <div class="text-gold text-3xl mb-6">
-                    
-                <br></div>
-                <p class="text-gray-600 mb-6 text-lg">"The best spa experience I've ever had. The therapists are incredibly skilled and the atmosphere is pure magic."</p>
-                <div class="flex items-center">
-                    <div class="w-14 h-14 rounded-full bg-pink-light flex items-center justify-center text-gold font-bold text-lg mr-4">
-                        
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-lg">Fadzi M.</h4>
-                        
-                    </div>
-                </div>
-            </div>
-            
-            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                <div class="text-gold text-3xl mb-6">
-                    
-                <br></div>
-                <p class="text-gray-600 mb-6 text-lg">"I visit ZEN Spa every month. Their hot stone massage is the perfect way to relieve stress and tension."</p>
-                <div class="flex items-center">
-                    <div class="w-14 h-14 rounded-full bg-pink-light flex items-center justify-center text-gold font-bold text-lg mr-4">
-                        
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-lg">Tino T.</h4>
-                        
-                    </div>
-                </div>
-            </div>
-            
-            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                <div class="text-gold text-3xl mb-6">
-                    
-                <br></div>
-                <p class="text-gray-600 mb-6 text-lg">"The luxury facial transformed my skin. I can't recommend ZEN Spa enough for their professional treatments."</p>
-                <div class="flex items-center">
-                    <div class="w-14 h-14 rounded-full bg-pink-light flex items-center justify-center text-gold font-bold text-lg mr-4">
-                        
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-lg">Nyari K.</h4>
-                        
-                    </div>
+                <div class="absolute -bottom-10 -left-10 bg-brand-purple p-8 rounded-2xl shadow-2xl hidden md:block">
+                    <p class="text-brand-cream text-2xl font-serif">100% Private</p>
+                    <p class="text-brand-rose/60 text-[10px] uppercase tracking-widest font-bold">Your data stays yours</p>
                 </div>
             </div>
         </div>
@@ -209,19 +88,23 @@
 </section>
 
 <!-- CTA Section -->
-<section class="py-20 bg-gradient-to-r from-gold to-pink-dark">
+<section class="py-24 bg-brand-cream border-t border-brand-rose/10">
     <div class="container mx-auto px-4 text-center">
-        <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Ready to Transform Your Wellness Journey?</h2>
-        <p class="text-xl text-white/90 mb-8 max-w-3xl mx-auto">Book your appointment today and embark on a journey to ultimate relaxation and rejuvenation</p>
-        <a href="{% url 'booking:book' %}" class="inline-block bg-white hover:bg-pink-light text-dark font-semibold py-4 px-16 rounded-full text-lg transition duration-300 transform hover:scale-105 shadow-2xl">
-            Book Your Session Now
-        </a>
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-serif font-bold text-brand-dark mb-8">Empower your wellness journey today.</h2>
+            <p class="text-lg text-brand-dark/60 mb-12">Join thousands of women across Zimbabwe and SADC who are taking control of their reproductive health with Mwedzi.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#" class="bg-brand-purple text-brand-cream px-12 py-5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-dark transition duration-300">
+                    Get Started Free
+                </a>
+                <a href="#" class="border border-brand-purple text-brand-purple px-12 py-5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-purple hover:text-brand-cream transition duration-300">
+                    Learn More
+                </a>
+            </div>
+        </div>
     </div>
-</section><p>
+</section>
+{% endblock %}
 
 {% block extra_js %}
-</p><!-- Add Swiper JS for the slider -->
-
-<p>
 {% endblock %}
-{% endblock %}</p></body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>

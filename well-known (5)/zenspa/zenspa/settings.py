@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     'core',
     'services',
     'blog',
+    'tracker',
 ]
 
 MIDDLEWARE = [
