@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ZEN Spa | Beauty  • Relaxation  • Self-Care
-💆‍♀️ Lash Extensions • Nails • Skincare • Wigs • Makeup
-📍 Harare, Zimbabwe{% endblock %}</title>
-    <meta name="description" content="Zimbabwe's premier nail salon. Experience luxury nail treatments, gel extensions, 3D designs, and spa services in a tranquil environment.">
-    <meta name="keywords" content="Zenspa Zimbabwe, nail art Harare, gel nails, luxury manicure, pedicure Highlands, nail spa, 3D nail designs">
-    
+    <title>{% block title %}Mwedzi | Women's Wellness for Zimbabwe & SADC{% endblock %}</title>
+    <meta name="description" content="A modern, localized menstrual cycle tracker for women in Zimbabwe and the SADC region. Track your cycle, symptoms, and health insights with elegance and privacy.">
+    <meta name="keywords" content="menstrual cycle tracker Zimbabwe, women's health SADC, period tracker Africa, Mwedzi wellness, ovulation tracking Harare">
+
+    <!-- PWA -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#4A306D">
+    <link rel="apple-touch-icon" href="{% static 'images/logo.webp' %}">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -16,18 +20,17 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#FFFFF',
-                        secondary: '#FFFFFF',
-                        accent: '#5c403c' ,
-                        pink: {
-                            light: '#FFFFFF',
-                            medium: '#F8C3C9',
-                            dark: '#5c4038'
+                        primary: '#4A306D', // Deep Purple
+                        secondary: '#F8F5F2', // Cream
+                        accent: '#D4A5A5' , // Muted Rose
+                        brand: {
+                            purple: '#4A306D',
+                            cream: '#F8F5F2',
+                            rose: '#D4A5A5',
+                            dark: '#2D1E42'
                         },
-                        lilac: '#D6C9E6',
-                        gold: '#5D4037',
-                        dark: '#5D4037',
-                        light: '#FFFFFF',
+                        dark: '#2D1E42',
+                        light: '#F8F5F2',
                     },
                     fontFamily: {
                         sans: ['Poppins', 'sans-serif'],
@@ -51,38 +54,47 @@
             }
         }
     </script>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     {% block extra_css %}{% endblock %}
 </head>
-<body class="font-sans bg-light text-dark min-h-screen flex flex-col">
+<body class="font-sans bg-brand-cream text-brand-dark min-h-screen flex flex-col">
     {% include 'includes/navbar.html' %}
-    
+
     <main class="flex-grow">
         {% include 'includes/messages.html' %}
         {% block content %}{% endblock %}
     </main>
-    
+
     {% include 'includes/footer.html' %}
-    
+
     <!-- WhatsApp Chat Widget -->
     <div class="fixed bottom-6 right-6 z-40">
-        <a href="https://wa.me/263786907732?text=Hello%20ZEN%20Spa,%20I'd%20like%20to%20book%20a%20nail%20appointment" 
-           target="_blank" 
+        <a href="https://wa.me/263786907732?text=Hello%20Mwedzi,%20I'd%20like%20to%20know%20more%20about%20your%20wellness%20services"
+           target="_blank"
            class="bg-[#25D366] hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 transform hover:scale-110">
             <i class="fab fa-whatsapp text-2xl"></i>
         </a>
     </div>
-    
+
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.12.0/cdn.min.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register("{% static 'js/sw.js' %}")
+                    .then(registration => console.log('SW registered'))
+                    .catch(registrationError => console.log('SW registration failed'));
+            });
+        }
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

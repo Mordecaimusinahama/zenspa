@@ -11,13 +11,14 @@ urlpatterns = [
     path('contact/', contact, name='contact'),
     path('services/', include('services.urls', namespace='services')),
     path('blog/', include('blog.urls', namespace='blog')),
+    path('tracker/', include('tracker.urls', namespace='tracker')),
     path('', include('core.urls', namespace='core')),
 ]
 
 # Custom admin site titles
-admin.site.site_header = 'ZEN Spa Administration'
-admin.site.site_title = 'ZEN Spa Admin'
-admin.site.index_title = 'Welcome to ZEN Spa Administration'
+admin.site.site_header = 'Mwedzi Administration'
+admin.site.site_title = 'Mwedzi Admin'
+admin.site.index_title = 'Welcome to Mwedzi Administration'
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

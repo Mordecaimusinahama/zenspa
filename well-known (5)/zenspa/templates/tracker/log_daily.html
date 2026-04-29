@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-24 bg-brand-cream">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl mx-auto">
+            <h1 class="text-4xl font-serif font-bold text-brand-dark mb-12">Daily Log</h1>
+            <form method="post" class="bg-white p-12 rounded-3xl shadow-sm border border-brand-rose/10 space-y-8">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-brand-dark/40 mb-2">Flow Intensity</label>
+                    <select name="flow" class="w-full bg-brand-cream border-none p-4 rounded-xl focus:ring-2 focus:ring-brand-purple">
+                        <option value="none">None</option>
+                        <option value="light">Light</option>
+                        <option value="medium">Medium</option>
+                        <option value="heavy">Heavy</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-brand-dark/40 mb-2">Mood</label>
+                    <input type="text" name="mood" class="w-full bg-brand-cream border-none p-4 rounded-xl focus:ring-2 focus:ring-brand-purple" placeholder="How are you feeling?">
+                </div>
+                <button type="submit" class="w-full bg-brand-purple text-brand-cream py-5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-dark transition duration-300">
+                    Save Entry
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
